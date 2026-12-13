@@ -17,9 +17,9 @@
 
 ## Tooling
 
-- Future test stack: pytest and pytest-asyncio, run via
-  `.venv/bin/python -m pytest tests`. Do not install or configure them until
-  instructed.
+- Test stack (pinned in `requirements_dev.txt`): pytest, pytest-asyncio,
+  pytest-cov. Run via `.venv/bin/python -m pytest tests`; configure pytest
+  options in `pyproject.toml` (`[tool.pytest.ini_options]`), not new ini files.
 
 ## Integrity
 

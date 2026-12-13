@@ -17,16 +17,20 @@ builder = venv.EnvBuilder(with_pip=True)
 context = builder.ensure_directories(_VENV_DIR)
 builder.create(_VENV_DIR)
 
-# Upgrade dependencies
 pip = [context.env_exe, "-m", "pip"]
-subprocess.check_call(pip + ["install", "--upgrade", "pip"])
-subprocess.check_call(pip + ["install", "--upgrade", "setuptools", "wheel"])
 
-# Install requirements
-subprocess.check_call(pip + ["install", "-r", str(_PROGRAM_DIR / "requirements.txt")])
+# Install locked runtime dependencies (reproducible; no unconditional upgrades)
+subprocess.check_call(pip + ["install", "-r", str(_PROGRAM_DIR / "requirements-lock.txt")])
+
+# Install the application itself without re-resolving runtime dependencies
+subprocess.check_call(pip + ["install", "--no-deps", "-e", str(_PROGRAM_DIR)])
 
 if args.dev:
     # Install dev requirements
     subprocess.check_call(
-        pip + ["install", "-r", str(_PROGRAM_DIR / "requirements_dev.txt")]
+        pip + [
+            "install",
+            "-c", str(_PROGRAM_DIR / "requirements-lock.txt"),
+            "-r", str(_PROGRAM_DIR / "requirements_dev.txt"),
+        ]
     )

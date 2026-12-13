@@ -15,11 +15,15 @@
 
 - Use the existing `.venv/bin/python` interpreter. Do not create new
   environments.
-- Do not upgrade or install dependencies unless the assignment says so.
+- Development tooling is pinned in `requirements_dev.txt` (ruff, mypy, pytest,
+  pytest-asyncio, pytest-cov) and configured centrally in `pyproject.toml`
+  (tool sections only). Do not install or upgrade dependencies unless the
+  assignment says so.
 - Dev Python on macOS is 3.14.10; production is 3.14.4 — keep code compatible
   with both.
-- Future tooling will be pytest, pytest-asyncio, Ruff, and mypy; do not install
-  or configure them until instructed.
+- Active toolchain: Ruff (lint + format + import sorting), mypy, pytest,
+  pytest-asyncio, pytest-cov — all pinned in `requirements_dev.txt` and
+  configured in `pyproject.toml` (tool sections only).
 
 ## Code standards
 
@@ -36,6 +40,10 @@ Before finishing any change, run:
 ```sh
 .venv/bin/python -m pip check
 .venv/bin/wyoming-whisper-api-client --version
+.venv/bin/python -m ruff check wyoming_whisper_api_client tests
+.venv/bin/python -m ruff format --check wyoming_whisper_api_client tests
+.venv/bin/python -m mypy wyoming_whisper_api_client tests
+.venv/bin/python -m pytest tests
 git diff --check
 git status --short
 ```

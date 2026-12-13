@@ -42,8 +42,12 @@ Future deployment target: Docker Compose on Ubuntu with an AMD RX 6700 XT
 ## Coding standards
 
 - Python with type annotations for all new application code.
-- Follow existing code style (the repo uses black/isort/flake8/pylint/mypy
-  configs at the root; future tooling is Ruff + mypy + pytest).
+- Follow existing code style. Tooling (pinned in `requirements_dev.txt`,
+  configured in `pyproject.toml` tool sections only): Ruff for linting,
+  formatting, and import sorting (`ruff check`, `ruff format`); mypy for type
+  checking; pytest + pytest-asyncio (+ pytest-cov) for tests.
+- Legacy `setup.cfg`, `.isort.cfg`, and `mypy.ini` remain in the repo but are
+  no longer part of the active toolchain.
 - Never change application behavior as a side effect of refactoring.
 - Preserve both upstream MIT license files (`LICENSE`, `LICENSE.md`) and
   attribution in `setup.py` and README.
@@ -51,14 +55,19 @@ Future deployment target: Docker Compose on Ubuntu with an AMD RX 6700 XT
 ## Verification commands
 
 ```sh
-.venv/bin/python -m pip check                     # dependency consistency
-.venv/bin/wyoming-whisper-api-client --version    # entry point works
-git diff --check                                   # whitespace errors
+.venv/bin/python -m pip check                        # dependency consistency
+.venv/bin/wyoming-whisper-api-client --version        # entry point works
+.venv/bin/python -m ruff check wyoming_whisper_api_client tests
+.venv/bin/python -m ruff format --check wyoming_whisper_api_client tests
+.venv/bin/python -m mypy wyoming_whisper_api_client tests
+.venv/bin/python -m pytest tests
+git diff --check                                       # whitespace errors
 git status --short                                   # review changed files
 ```
 
-Unit tests (future): `.venv/bin/python -m pytest tests` — must stay
-deterministic and offline (mock HTTP; no GPU, no live server).
+Unit tests: `.venv/bin/python -m pytest tests` (exit code 5 = no test modules
+collected is acceptable until tests exist) — must stay deterministic and
+offline (mock HTTP; no GPU, no live server).
 
 ## Security notes
 

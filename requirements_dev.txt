@@ -1,7 +1,6 @@
-black==22.12.0
-flake8==6.0.0
-isort==5.11.3
-mypy==0.991
-pylint==2.15.9
-pytest==7.4.4
-pytest-asyncio==0.23.3
+# Development dependency lock (Python 3.14 compatible)
+mypy==1.20.2
+pytest==8.4.2
+pytest-asyncio==1.4.1
+pytest-cov==7.0.0
+ruff==0.17.7
