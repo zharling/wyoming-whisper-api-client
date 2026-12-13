@@ -1,2 +1,2 @@
-wyoming
-httpx
+httpx==0.29.0
+wyoming==1.12.0
